@@ -1,16 +1,138 @@
-# Guía de ejecución del proyecto
+Guía de ejecución del proyecto
 
-## Requisitos
 
-- Python 3 instalado.
-- Ollama instalado para ejecutar el modelo de inteligencia artificial local.
 
-## Ejecución
+Requisitos
 
-Las instrucciones específicas se completarán cuando el equipo integre el código y defina los archivos principales del proyecto.
 
-## Consideraciones
 
-- El algoritmo de Dijkstra debe estar implementado desde cero.
-- El agente de IA debe utilizar los resultados obtenidos por Dijkstra.
-- Las pruebas deben realizarse con los datos del grafo original y otros escenarios de prueba.
+Python 3.11 o superior.
+
+
+
+Ollama instalado.
+
+
+
+Modelo local qwen2.5:0.5b-instruct.
+
+
+
+Biblioteca Python requests.
+
+
+
+Instalación
+
+
+
+Verificar que Python esté instalado:
+
+
+
+&#x20;                                                                                                       python --version
+
+
+
+Instalar la biblioteca necesaria:
+
+
+
+python -m pip install requests
+
+
+
+Verificar que Ollama esté disponible:
+
+
+
+ollama --version
+
+
+
+Descargar el modelo de inteligencia artificial:
+
+
+
+ollama pull qwen2.5:0.5b-instruct
+
+
+
+Ejecución de las pruebas del agente IA
+
+
+
+Desde la carpeta principal del proyecto, ejecutar:
+
+
+
+python -m pruebas.consultas\_agente
+
+
+
+Este comando ejecuta diez consultas que utilizan el algoritmo de Dijkstra y el agente de inteligencia artificial local.
+
+
+
+Las pruebas incluyen:
+
+
+
+Consultas entre diferentes pares de vértices.
+
+
+
+Consultas con el grafo original.
+
+
+
+Escenarios con modificación de pesos de las aristas.
+
+
+
+Validación de las rutas obtenidas.
+
+
+
+Generación de explicaciones mediante el agente IA.
+
+
+
+Resultados
+
+
+
+Al finalizar la ejecución se genera el archivo:
+
+
+
+resultados/consultas\_agente.csv
+
+
+
+Este archivo contiene el origen, destino, ruta calculada, distancia, validación y respuesta del agente IA para cada consulta.
+
+
+
+Consideraciones
+
+
+
+Dijkstra es el encargado de calcular la ruta de menor costo.
+
+
+
+El agente IA recibe los resultados calculados por Python y genera explicaciones.
+
+
+
+La respuesta de la IA no reemplaza el cálculo ni la validación del algoritmo.
+
+
+
+La validación comprueba que la ruta exista y que la suma de sus pesos coincida con la distancia calculada.
+
+
+
+Las respuestas generadas por el modelo pueden contener información imprecisa, por lo que deben contrastarse con los resultados oficiales de Python.
+
