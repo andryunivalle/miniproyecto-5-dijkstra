@@ -1,12 +1,12 @@
-"""
-Laboratorio 5 - Algoritmo de Dijkstra
-Integrantes:Juan Camilo Álvarez Medina (2569416),
-            Andry Julieth Enriquez Rodríguez (2559775),
-            Karen Dayana Sepúlveda Rendón (2559773)
-Docente: Luis Germán Toro Pareja
-Grupo: <número de grupo>
-Archivo: dijkstra.py - implementaciones del algoritmo (lineal y con heap).
-"""
+# Integrante1: Juan Camilo Álvarez Medina – 2569416
+# Integrante2: Andry Julieth Enriquez Rodríguez – 2559775
+# Integrante3: Karen Dayana Sepúlveda Rendón – 2559773
+
+# Docente: Luis Germán Toro Pareja
+# Número de grupo: XX
+# Laboratorio 5
+# Archivo: dijkstra.py - implementaciones del algoritmo (lineal y con heap).
+
 
 import heapq
 import math

@@ -1,12 +1,12 @@
-"""
-Laboratorio 5 - Algoritmo de Dijkstra
-Integrantes: Juan Camilo Álvarez Medina (2569416),
-            Andry Julieth Enriquez Rodríguez (2559775),
-            Karen Dayana Sepúlveda Rendón (2559773)
-Docente: Luis Germán Toro Pareja
-Grupo: <número de grupo>
-Archivo: grafo.py - datos del grafo original y su construcción.
-"""
+# Integrante1: Juan Camilo Álvarez Medina – 2569416
+# Integrante2: Andry Julieth Enriquez Rodríguez – 2559775
+# Integrante3: Karen Dayana Sepúlveda Rendón – 2559773
+
+# Docente: Luis Germán Toro Pareja
+# Número de grupo: XX
+# Laboratorio 5
+# Archivo: grafo.py - datos del grafo original y su construcción.
+
 
 ARISTAS = [
     ("P", "A", 350), ("P", "B", 520),

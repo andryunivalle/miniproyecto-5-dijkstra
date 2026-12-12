@@ -1,12 +1,12 @@
-"""
-Laboratorio 5 - Algoritmo de Dijkstra
-Integrantes: Juan Camilo Álvarez Medina (2569416),
-            Andry Julieth Enriquez Rodríguez (2559775),
-            Karen Dayana Sepúlveda Rendón (2559773)
-Docente: Luis Germán Toro Pareja
-Grupo: <número de grupo>
-Archivo: pruebas.py - casos de prueba y validaciones (evidencia para la entrega).
-"""
+# Integrante1: Juan Camilo Álvarez Medina – 2569416
+# Integrante2: Andry Julieth Enriquez Rodríguez – 2559775
+# Integrante3: Karen Dayana Sepúlveda Rendón – 2559773
+
+# Docente: Luis Germán Toro Pareja
+# Número de grupo: XX
+# Laboratorio 5
+# Archivo: pruebas.py - casos de prueba y validaciones (evidencia para la entrega).
+
 
 from grafo import ARISTAS, construir_grafo
 from dijkstra import dijkstra, dijkstra_heap
