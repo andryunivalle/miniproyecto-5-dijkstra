@@ -69,4 +69,4 @@ Este archivo contiene el origen, destino, ruta calculada, distancia, validación
 - El agente IA recibe los resultados calculados por Python y genera explicaciones.
 - La respuesta de la IA no reemplaza el cálculo ni la validación del algoritmo.
 - La validación comprueba que la ruta exista y que la suma de los pesos de sus aristas coincida con la distancia calculada.
-- Las respuestas generadas por el modelo pueden contener información imprecisa, por lo que deben
+- Las respuestas generadas por el modelo pueden contener información imprecisa, por lo que deben interpretarse teniendo en cuenta los resultados calculados y validados por Python.
