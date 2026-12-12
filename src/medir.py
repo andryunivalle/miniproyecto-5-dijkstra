@@ -52,6 +52,12 @@ def generar_grafo(n, semilla=42):
     existentes = set()
 
     def agregar(u, v):
+        """
+        Propósito: agregar una arista no dirigida con peso aleatorio positivo.
+        Parámetros: u, v, nombres de los dos nodos que se conectan.
+        Resultado: actualiza grafo y existentes; no devuelve nada.
+        """
+                
         w = rng.randint(1, 1000)  # peso positivo
         grafo[u].append((v, w))
         grafo[v].append((u, w))
