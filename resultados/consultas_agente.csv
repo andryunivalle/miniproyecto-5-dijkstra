@@ -1,0 +1,56 @@
+﻿consulta,origen,destino,tipo_prueba,ruta,distancia_metros,validacion,estado_ia,explicacion
+1,P,V,Grafo original,P -> B -> D -> F -> V,1310,True,Respuesta recibida,"Explicacion oficial generada por Python:
+La ruta mas corta desde P hasta V es P -> B -> D -> F -> V. El recorrido comienza en P, continua por los vertices intermedios y termina en V. La distancia total calculada por Dijkstra es de 1310 metros.
+
+Comentario de Qwen descartado: no coincide con la ruta o distancia oficial."
+2,P,A,Grafo original,P -> A,350,True,Respuesta recibida,"Explicacion oficial generada por Python:
+La ruta mas corta desde P hasta A es P -> A. El recorrido comienza en P, continua por los vertices intermedios y termina en A. La distancia total calculada por Dijkstra es de 350 metros.
+
+Comentario de Qwen (coinciden ruta y distancia; contenido no verificado semanticamente):
+El resultado de Dijkstra para la ruta exacta P -> A es: P -> A.
+La distancia total es de 350 metros."
+3,A,V,Grafo original,A -> D -> F -> V,1170,True,Respuesta recibida,"Explicacion oficial generada por Python:
+La ruta mas corta desde A hasta V es A -> D -> F -> V. El recorrido comienza en A, continua por los vertices intermedios y termina en V. La distancia total calculada por Dijkstra es de 1170 metros.
+
+Comentario de Qwen (coinciden ruta y distancia; contenido no verificado semanticamente):
+Eres un asistente que explica resultados de Dijkstra. Llamamos a A como origen, D como destino, y V como el vértice a buscar. La ruta exacta es A -> D -> F -> V, con una distancia total de 1170 metros."
+4,B,V,Grafo original,B -> D -> F -> V,790,True,Respuesta recibida,"Explicacion oficial generada por Python:
+La ruta mas corta desde B hasta V es B -> D -> F -> V. El recorrido comienza en B, continua por los vertices intermedios y termina en V. La distancia total calculada por Dijkstra es de 790 metros.
+
+Comentario de Qwen descartado: no coincide con la ruta o distancia oficial."
+5,C,V,Grafo original,C -> D -> F -> V,820,True,Respuesta recibida,"Explicacion oficial generada por Python:
+La ruta mas corta desde C hasta V es C -> D -> F -> V. El recorrido comienza en C, continua por los vertices intermedios y termina en V. La distancia total calculada por Dijkstra es de 820 metros.
+
+Comentario de Qwen (coinciden ruta y distancia; contenido no verificado semanticamente):
+Eres un asistente que explica resultados de Dijkstra. 
+
+Origen: C
+Destino: V
+Ruta exacta: C -> D -> F -> V
+Distancia total: 820 metros.
+
+Lo siento, pero no tengo los datos necesarios para explicar la ruta de C a V. Sin los datos, no puedo proporcionar el resultado. ¿Podrías proporcionar los datos para que pueda ayudarte a explicar la ruta correcta?"
+6,D,P,Grafo original,D -> B -> P,740,True,Respuesta recibida,"Explicacion oficial generada por Python:
+La ruta mas corta desde D hasta P es D -> B -> P. El recorrido comienza en D, continua por los vertices intermedios y termina en P. La distancia total calculada por Dijkstra es de 740 metros.
+
+Comentario de Qwen descartado: no coincide con la ruta o distancia oficial."
+7,E,A,Grafo original,E -> D -> A,900,True,Respuesta recibida,"Explicacion oficial generada por Python:
+La ruta mas corta desde E hasta A es E -> D -> A. El recorrido comienza en E, continua por los vertices intermedios y termina en A. La distancia total calculada por Dijkstra es de 900 metros.
+
+Comentario de Qwen (coinciden ruta y distancia; contenido no verificado semanticamente):
+Oriente a E
+Ruta exacta: E -> D -> A
+Distancia total: 900 metros."
+8,P,V,P-B aumenta de 520 a 900,P -> A -> D -> F -> V,1520,True,Respuesta recibida,"Explicacion oficial generada por Python:
+La ruta mas corta desde P hasta V es P -> A -> D -> F -> V. El recorrido comienza en P, continua por los vertices intermedios y termina en V. La distancia total calculada por Dijkstra es de 1520 metros.
+
+Comentario de Qwen (coinciden ruta y distancia; contenido no verificado semanticamente):
+Entendido. La ruta exacta de P a V mediante Dijkstra es P -> A -> D -> F -> V, con una distancia total de 1520 metros."
+9,P,V,D-F aumenta de 180 a 700,P -> B -> E -> V,1370,True,Respuesta recibida,"Explicacion oficial generada por Python:
+La ruta mas corta desde P hasta V es P -> B -> E -> V. El recorrido comienza en P, continua por los vertices intermedios y termina en V. La distancia total calculada por Dijkstra es de 1370 metros.
+
+Comentario de Qwen descartado: no coincide con la ruta o distancia oficial."
+10,A,F,C-F disminuye de 450 a 100,A -> C -> F,500,True,Respuesta recibida,"Explicacion oficial generada por Python:
+La ruta mas corta desde A hasta F es A -> C -> F. El recorrido comienza en A, continua por los vertices intermedios y termina en F. La distancia total calculada por Dijkstra es de 500 metros.
+
+Comentario de Qwen descartado: no coincide con la ruta o distancia oficial."

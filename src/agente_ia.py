@@ -1,9 +1,18 @@
 
 import requests
 
+# Importar el grafo y el algoritmo implementados por Juan
+from src.grafo import ARISTAS, construir_grafo
+from src.dijkstra import dijkstra_heap
+
+
 # Configuracion del modelo de inteligencia artificial
 MODELO = "qwen2.5:0.5b-instruct"
 URL_OLLAMA = "http://localhost:11434/api/generate"
+
+
+# Construir el grafo original del proyecto
+GRAFO = construir_grafo(ARISTAS)
 
 
 # Instrucciones principales del agente
@@ -20,10 +29,10 @@ Debes cumplir estas reglas:
 2. Explicar las rutas de manera sencilla y ordenada.
 3. Utilizar metros como unidad de distancia.
 4. No inventar rutas, distancias ni resultados.
-5. No afirmar que calculaste una ruta si no recibiste
-   los resultados del algoritmo.
-6. Si no tienes los datos necesarios, debes indicarlo.
-7. Responder siempre en espanol.
+5. No modificar los resultados recibidos desde Python.
+6. No calcular rutas por tu cuenta.
+7. Si no tienes los datos necesarios, debes indicarlo.
+8. Responder siempre en espanol.
 """
 
 
@@ -63,50 +72,84 @@ def consultar_modelo(pregunta):
         return f"Error al consultar Ollama: {error}"
 
 
+
+
+
 def explicar_resultado(origen, destino, ruta, distancia):
-    """
-    Recibe los resultados calculados por Dijkstra
-    y solicita a Qwen que los explique.
-    """
 
     ruta_texto = " -> ".join(ruta)
 
+    # Esta es la explicacion oficial generada por Python.
+    explicacion_python = (
+        f"La ruta mas corta desde {origen} hasta {destino} "
+        f"es {ruta_texto}. "
+        f"El recorrido comienza en {origen}, "
+        f"continua por los vertices intermedios "
+        f"y termina en {destino}. "
+        f"La distancia total calculada por Dijkstra "
+        f"es de {distancia} metros."
+    )
+
     prompt = f"""
-    Explica de manera sencilla el siguiente resultado
-    del algoritmo de Dijkstra.
+Eres un asistente que explica resultados de Dijkstra.
 
-    Estos datos ya fueron calculados y verificados
-    por el algoritmo. No debes modificarlos.
+Explica solamente los siguientes datos:
 
-    Origen: {origen}
-    Destino: {destino}
-    Ruta encontrada: {ruta_texto}
-    Distancia total: {distancia} metros.
+Origen: {origen}
+Destino: {destino}
+Ruta exacta: {ruta_texto}
+Distancia total: {distancia} metros.
 
-    Explica el recorrido y la distancia.
-    No inventes otros caminos ni cambies los valores.
-    Responde en español.
+Reglas:
+- Repite exactamente el origen y el destino.
+- Conserva la ruta y la distancia indicadas.
+- No agregues otros vertices.
+- No inventes distancias parciales.
+- No cambies los datos.
+- Si no puedes explicar estos datos, dilo.
+- Responde en español en dos oraciones.
+"""
+
+    respuesta_ia = consultar_modelo(prompt)
+
+    # Comprobar que Qwen mencione la ruta y la distancia.
+    ruta_comprobacion = ruta_texto.lower().replace(" ", "")
+    respuesta_comprobacion = respuesta_ia.lower().replace(" ", "")
+
+    ruta_coincide = ruta_comprobacion in respuesta_comprobacion
+    distancia_coincide = (
+        str(distancia) in respuesta_ia
+        and "metro" in respuesta_ia.lower()
+    )
+
+    if respuesta_ia.startswith("Error:") or respuesta_ia.startswith("Error al consultar"):
+        comentario = respuesta_ia
+
+    elif ruta_coincide and distancia_coincide:
+        comentario = (
+            "Comentario de Qwen (coinciden ruta y distancia; "
+            "contenido no verificado semanticamente):\n"
+            + respuesta_ia
+        )
+
+    else:
+        comentario = (
+            "Comentario de Qwen descartado: no coincide "
+            "con la ruta o distancia oficial."
+        )
+
+    return (
+        "Explicacion oficial generada por Python:\n"
+        + explicacion_python
+        + "\n\n"
+        + comentario
+    )
+
+def validar_resultado(origen, destino, ruta, distancia, grafo=GRAFO):
     """
-
-    return consultar_modelo(prompt)
-
-
-def validar_resultado(origen, destino, ruta, distancia):
+    Comprueba que la ruta sea valida para el grafo recibido
+    y que la suma de sus pesos coincida con la distancia.
     """
-    Comprueba que la ruta recibida sea valida
-    para el grafo original del proyecto.
-    """
-
-    grafo = {
-        "P": {"A": 350, "B": 520},
-        "A": {"P": 350, "C": 400, "D": 600},
-        "B": {"P": 520, "D": 220, "E": 500},
-        "C": {"A": 400, "D": 250, "F": 450},
-        "D": {"A": 600, "B": 220, "C": 250, "F": 180, "E": 300},
-        "E": {"B": 500, "D": 300, "F": 250, "V": 350},
-        "F": {"C": 450, "D": 180, "E": 250, "V": 390},
-        "V": {"E": 350, "F": 390}
-    }
 
     if not ruta:
         return False
@@ -120,75 +163,24 @@ def validar_resultado(origen, destino, ruta, distancia):
         actual = ruta[i]
         siguiente = ruta[i + 1]
 
-        if actual not in grafo or siguiente not in grafo[actual]:
+        vecinos = dict(grafo.get(actual, []))
+
+        if siguiente not in vecinos:
             return False
 
-        costo_calculado += grafo[actual][siguiente]
+        costo_calculado += vecinos[siguiente]
 
     return costo_calculado == distancia
 
-
-def calcular_ruta_optima(origen, destino):
+def calcular_ruta_optima(origen, destino, grafo=GRAFO):
     """
-    Calcula la ruta mas corta utilizando Dijkstra.
-    Esta version es provisional para probar el agente
-    mientras se integra la implementacion de Juan Camilo.
+    Utiliza la implementacion de Dijkstra con heap
+    desarrollada por Juan Camilo.
     """
 
-    grafo = {
-        "P": {"A": 350, "B": 520},
-        "A": {"P": 350, "C": 400, "D": 600},
-        "B": {"P": 520, "D": 220, "E": 500},
-        "C": {"A": 400, "D": 250, "F": 450},
-        "D": {"A": 600, "B": 220, "C": 250, "F": 180, "E": 300},
-        "E": {"B": 500, "D": 300, "F": 250, "V": 350},
-        "F": {"C": 450, "D": 180, "E": 250, "V": 390},
-        "V": {"E": 350, "F": 390}
-    }
+    resultado = dijkstra_heap(grafo, origen, destino)
 
-    if origen not in grafo or destino not in grafo:
-        return None, None
-
-    distancias = {vertice: float("inf") for vertice in grafo}
-    anteriores = {vertice: None for vertice in grafo}
-
-    distancias[origen] = 0
-    pendientes = list(grafo.keys())
-    visitados = set()
-
-    while pendientes:
-        actual = min(
-            (v for v in pendientes if v not in visitados),
-            key=lambda v: distancias[v],
-            default=None
-        )
-
-        if actual is None or distancias[actual] == float("inf"):
-            break
-
-        visitados.add(actual)
-
-        if actual == destino:
-            break
-
-        for vecino, peso in grafo[actual].items():
-            nueva_distancia = distancias[actual] + peso
-
-            if nueva_distancia < distancias[vecino]:
-                distancias[vecino] = nueva_distancia
-                anteriores[vecino] = actual
-
-    if distancias[destino] == float("inf"):
-        return None, None
-
-    ruta = []
-    actual = destino
-
-    while actual is not None:
-        ruta.insert(0, actual)
-        actual = anteriores[actual]
-
-    return ruta, distancias[destino]
+    return resultado["ruta"], resultado["costo"]
 
 
 def main():
@@ -197,12 +189,38 @@ def main():
     print("===================================")
     print("Especialidad: Algoritmo de Dijkstra")
 
-    pregunta = input("\nEscribe una pregunta para el agente: ")
+    origen = input("\nEscribe el nodo de origen: ").strip().upper()
+    destino = input("Escribe el nodo de destino: ").strip().upper()
 
-    respuesta = consultar_modelo(pregunta)
+    try:
+        ruta, distancia = calcular_ruta_optima(origen, destino)
 
-    print("\nRespuesta del agente:")
-    print(respuesta)
+        if ruta is None:
+            print("\nNo existe una ruta entre esos nodos.")
+            return
+
+        print("\nResultado calculado por Python:")
+        print("Ruta:", " -> ".join(ruta))
+        print("Distancia:", distancia, "metros")
+
+        if not validar_resultado(origen, destino, ruta, distancia):
+            print("\nError: la validacion de la ruta fallo.")
+            return
+
+        print("\nValidacion: correcta.")
+
+        print("\nExplicacion del agente IA:")
+        respuesta = explicar_resultado(
+            origen,
+            destino,
+            ruta,
+            distancia
+        )
+
+        print(respuesta)
+
+    except ValueError as error:
+        print("\nError:", error)
 
 
 if __name__ == "__main__":
