@@ -24,7 +24,7 @@ Para ejecutar el agente de inteligencia artificial se necesita:
 
 
 
-\### Verificar la instalación de Python
+\### 2.1. Verificar la instalación de Python
 
 
 
@@ -40,7 +40,7 @@ python --version
 
 
 
-\### Instalar la biblioteca necesaria
+\### 2.2. Instalar la biblioteca necesaria
 
 
 
@@ -52,7 +52,7 @@ python -m pip install requests
 
 
 
-\### Verificar que Ollama esté disponible
+\### 2.3. Verificar que Ollama esté disponible
 
 
 
@@ -64,7 +64,7 @@ ollama --version
 
 
 
-\### Descargar el modelo de inteligencia artificial
+\### 2.4. Descargar el modelo de inteligencia artificial
 
 
 
