@@ -1,64 +1,82 @@
-Guía de ejecución del proyecto
+\# Guía de ejecución del proyecto
 
 
 
-Requisitos
+\## 1. Requisitos
 
 
 
-Python 3.11 o superior.
+Para ejecutar el agente de inteligencia artificial se necesita:
 
 
 
-Ollama instalado.
+\- Python 3.11 o superior.
+
+\- Ollama instalado.
+
+\- Modelo local `qwen2.5:0.5b-instruct`.
+
+\- Biblioteca Python `requests`.
 
 
 
-Modelo local qwen2.5:0.5b-instruct.
+\## 2. Instalación y configuración
 
 
 
-Biblioteca Python requests.
+\### Verificar la instalación de Python
 
 
 
-Instalación
+Ejecutar el siguiente comando:
 
 
 
-Verificar que Python esté instalado:
+```powershell
+
+python --version
+
+```
 
 
 
-&#x20;                                                                                                       python --version
+\### Instalar la biblioteca necesaria
 
 
 
-Instalar la biblioteca necesaria:
-
-
+```powershell
 
 python -m pip install requests
 
+```
 
 
-Verificar que Ollama esté disponible:
+
+\### Verificar que Ollama esté disponible
 
 
+
+```powershell
 
 ollama --version
 
+```
 
 
-Descargar el modelo de inteligencia artificial:
+
+\### Descargar el modelo de inteligencia artificial
 
 
+
+```powershell
 
 ollama pull qwen2.5:0.5b-instruct
 
+```
 
 
-Ejecución de las pruebas del agente IA
+
+\## 3. Ejecución de las pruebas del agente IA
 
 
 
@@ -66,7 +84,11 @@ Desde la carpeta principal del proyecto, ejecutar:
 
 
 
+```powershell
+
 python -m pruebas.consultas\_agente
+
+```
 
 
 
@@ -78,27 +100,19 @@ Las pruebas incluyen:
 
 
 
-Consultas entre diferentes pares de vértices.
+\- Consultas entre diferentes pares de vértices.
+
+\- Consultas con el grafo original.
+
+\- Escenarios con modificación de pesos de las aristas.
+
+\- Validación de las rutas obtenidas.
+
+\- Generación de explicaciones mediante el agente IA.
 
 
 
-Consultas con el grafo original.
-
-
-
-Escenarios con modificación de pesos de las aristas.
-
-
-
-Validación de las rutas obtenidas.
-
-
-
-Generación de explicaciones mediante el agente IA.
-
-
-
-Resultados
+\## 4. Resultados
 
 
 
@@ -106,7 +120,7 @@ Al finalizar la ejecución se genera el archivo:
 
 
 
-resultados/consultas\_agente.csv
+`resultados/consultas\_agente.csv`
 
 
 
@@ -114,25 +128,17 @@ Este archivo contiene el origen, destino, ruta calculada, distancia, validación
 
 
 
-Consideraciones
+\## 5. Consideraciones
 
 
 
-Dijkstra es el encargado de calcular la ruta de menor costo.
+\- Dijkstra es el encargado de calcular la ruta de menor costo.
 
+\- El agente IA recibe los resultados calculados por Python y genera explicaciones.
 
+\- La respuesta de la IA no reemplaza el cálculo ni la validación del algoritmo.
 
-El agente IA recibe los resultados calculados por Python y genera explicaciones.
+\- La validación comprueba que la ruta exista y que la suma de sus pesos coincida con la distancia calculada.
 
-
-
-La respuesta de la IA no reemplaza el cálculo ni la validación del algoritmo.
-
-
-
-La validación comprueba que la ruta exista y que la suma de sus pesos coincida con la distancia calculada.
-
-
-
-Las respuestas generadas por el modelo pueden contener información imprecisa, por lo que deben contrastarse con los resultados oficiales de Python.
+\- Las respuestas generadas por el modelo pueden contener información imprecisa, por lo que deben contrastarse con los resultados oficiales de Python.
 
