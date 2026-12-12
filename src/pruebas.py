@@ -1,12 +1,12 @@
-"""
-Laboratorio 5 - Algoritmo de Dijkstra
-Integrantes: Juan Camilo Álvarez Medina (2569416),
-            Andry Julieth Enriquez Rodríguez (2559775),
-            Karen Dayana Sepúlveda Rendón (2559773)
-Docente: Luis Germán Toro Pareja
-Grupo: <número de grupo>
-Archivo: pruebas.py - casos de prueba y validaciones (evidencia para la entrega).
-"""
+# Integrante1: Juan Camilo Álvarez Medina – 2569416
+# Integrante2: Andry Julieth Enriquez Rodríguez – 2559775
+# Integrante3: Karen Dayana Sepúlveda Rendón – 2559773
+
+# Docente: Luis Germán Toro Pareja
+# Número de grupo: XX
+# Laboratorio 5
+# Archivo: pruebas.py - casos de prueba y validaciones (evidencia para la entrega).
+
 
 from grafo import ARISTAS, construir_grafo
 from dijkstra import dijkstra, dijkstra_heap
@@ -51,6 +51,34 @@ def probar_todos_los_pares(grafo):
                 fallos += 1
                 print(f"DIFERENCIA en {o}->{d}")
     print(f"Todos los pares: {total} probados, {fallos} diferencias")
+    return fallos
+
+
+CASOS_ESPECIALES = [
+    ("P", "A", ["P", "A"], 350),
+    ("P", "P", ["P"], 0),
+    ("B", "V", ["B", "D", "F", "V"], 790),
+    ("C", "E", ["C", "D", "E"], 550),
+]
+
+
+def probar_casos_especiales(grafo):
+    """
+    Propósito: comprobar casos puntuales con ruta y costo conocidos de antemano
+      (ruta de un solo salto, origen igual a destino y dos rutas de referencia).
+    Parámetros: grafo, diccionario de adyacencia del grafo original.
+    Resultado: imprime ruta, costo, nodos extraídos y relajaciones de cada caso
+      con las dos versiones, y devuelve la cantidad de fallos (0 si todo coincide).
+    """
+    fallos = 0
+    for o, d, ruta_esp, costo_esp in CASOS_ESPECIALES:
+        for nombre, funcion in (("lineal", dijkstra), ("heap", dijkstra_heap)):
+            r = funcion(grafo, o, d)
+            ok = r["ruta"] == ruta_esp and r["costo"] == costo_esp
+            fallos += 0 if ok else 1
+            print(f"{o}->{d} [{nombre}]: {' -> '.join(r['ruta'])} | costo {r['costo']} "
+                  f"| extraídos {r['nodos_extraidos']} | relajaciones {r['relajaciones']} "
+                  f"| {'OK' if ok else 'FALLO'}")
     return fallos
 
 
@@ -106,6 +134,8 @@ if __name__ == "__main__":
     fallos = probar_rutas(grafo)
     print("\n--- Comparación lineal vs heap ---")
     fallos += probar_todos_los_pares(grafo)
+    print("\n--- Casos especiales ---")
+    fallos += probar_casos_especiales(grafo)
     print("\n--- Inalcanzable ---")
     fallos += probar_inalcanzable(grafo)
     print("\n--- Errores ---")

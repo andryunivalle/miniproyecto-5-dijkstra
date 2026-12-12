@@ -17,4 +17,20 @@ Comprobar que la implementación de Dijkstra encuentre rutas de costo mínimo en
 
 ## Registro de resultados
 
-Los resultados reales se completarán cuando esté terminada la implementación y se ejecuten las pruebas.
+Resultados obtenidos al ejecutar `py src/pruebas.py` con el grafo original. Las dos versiones (lineal y con heap) dieron el mismo resultado en todas las pruebas.
+
+| Prueba | Descripción | Ruta obtenida | Costo | Resultado |
+|---|---|---|---|---|
+| 1 | P → V | P → B → D → F → V | 1310 | Correcto |
+| 2 | P → A | P → A | 350 | Correcto |
+| 3 | B → V | B → D → F → V | 790 | Correcto |
+| 4 | C → E | C → D → E | 550 | Correcto |
+| 5 | P → P (vértices iguales) | P | 0 | Correcto |
+| 6 | Destino no alcanzable (P → Z, nodo sin conexiones) | Sin ruta | ∞ | Informó que no hay ruta |
+| 7 | Peso negativo | Rechazado | — | Lanzó `ValueError` |
+
+Además se comprobó:
+
+- Los 10 pares sugeridos en el taller (P–V, P–D, A–V, B–F, C–E, D–V, F–A, E–P, A–B, C–P) dieron el mismo costo con las dos versiones.
+- Los 64 pares ordenados de vértices del grafo original dieron el mismo costo con las dos versiones (0 diferencias).
+- Un origen o destino que no existe en el grafo lanza `ValueError` con un mensaje claro.

@@ -1,12 +1,12 @@
-"""
-Laboratorio 5 - Algoritmo de Dijkstra
-Integrantes: Juan Camilo Álvarez Medina (2569416),
-             Andry Julieth Enriquez Rodríguez (2559775),
-             Karen Dayana Sepúlveda Rendón (2559773)
-Docente: Luis Germán Toro Pareja
-Grupo: <número de grupo>
-Archivo: medir.py - mediciones de tiempo, CSV, gráfica y datos del entorno.
-"""
+# Integrante1: Juan Camilo Álvarez Medina – 2569416
+# Integrante2: Andry Julieth Enriquez Rodríguez – 2559775
+# Integrante3: Karen Dayana Sepúlveda Rendón – 2559773
+
+# Docente: Luis Germán Toro Pareja
+# Número de grupo: XX
+# Laboratorio 5
+# Archivo: medir.py - mediciones de tiempo, CSV, gráfica y datos del entorno.
+
 
 import csv
 import os
@@ -52,6 +52,12 @@ def generar_grafo(n, semilla=42):
     existentes = set()
 
     def agregar(u, v):
+        """
+        Propósito: agregar una arista no dirigida con peso aleatorio positivo.
+        Parámetros: u, v, nombres de los dos nodos que se conectan.
+        Resultado: actualiza grafo y existentes; no devuelve nada.
+        """
+                
         w = rng.randint(1, 1000)  # peso positivo
         grafo[u].append((v, w))
         grafo[v].append((u, w))
