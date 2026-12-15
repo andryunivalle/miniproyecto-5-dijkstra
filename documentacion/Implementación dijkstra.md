@@ -79,7 +79,7 @@ Todos los datos están en `resultados/resultados.csv`. Los tiempos son la median
 
 En todos los grafos las dos versiones obtuvieron el mismo costo, y el número de nodos extraídos fue igual al número de vértices. Las relajaciones exitosas fueron 8, 81, 154 y 780, es decir, aproximadamente 1,6 veces el número de vértices en los grafos aleatorios.
 
-Gráfica de resultados: insertar aquí `resultados/grafica_tiempos.png`: tiempo (ms, escala logarítmica) contra número de vértices, una curva por versión.
+
 
 Variación de las mediciones (desviación estándar sobre la mediana):
 
